@@ -23,9 +23,15 @@ namespace tp
             Transitions = new List<Transition>();
         }
 
+        /**
+         * ici nous avons transformer la liste de transitionn en une chaine descriptive en utilisant la methode string.join
+         * Cette méthode combine tous les éléments d'une collection en une seule chaîne, séparés par une chaîne spécifiée
+         * Ici, les transitions sont combinées avec ", " comme séparateur.
+         */
         public override string ToString()
         {
-            return base.ToString(); // Modifier ce code pour retourner une représentation plus cohérente d'un état et de ses transitions vers d'autres états
+            var description = string.Join(", ", Transitions.Select(t => $"{t.Input}->{t.TransiteTo.Name}"));
+            return $"{Name} (Final: {IsFinal}) Transitions: [{description}]";
         }
     }
 }
