@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO;
-
-namespace tp
+﻿namespace TP_PIF1006
 {
     public class Automate
     {
@@ -14,13 +7,13 @@ namespace tp
         public List<State> States { get; private set; }
         public bool IsValid { get; private set; }
 
-        public Automate(string filePath)
+        public Automate(string? filePath)
         {
             States = new List<State>();
             LoadFromFile(filePath);
         }
 
-        private void LoadFromFile(string filePath)
+        private void LoadFromFile(string? filePath)
         {
             try
             {
