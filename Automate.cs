@@ -127,9 +127,9 @@ namespace tp
 
         public override string ToString()
         {
-            // Vous devez modifier cette partie de sorte à retourner un équivalent string qui décrit tous les états et
-            // la table de transitions de l'automate.
-            return base.ToString(); // On ne retournera donc pas le ToString() par défaut
+            var statesDescription = string.Join("\n", States.Select(s => s.ToString()));
+            return $"Automate:\nEtat Initial: {InitialState.Name}\nEtat:\n{statesDescription}";
         }
+
     }
 }
