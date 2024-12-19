@@ -86,19 +86,35 @@ namespace tp
 
         public bool Validate(string input)
         {
-            bool isValid = true;
-            Reset();
-
-            // Vous devez transformer l'input en une liste / un tableau de caractères (char) et les lire un par un;
-            // L'automate doit maintenant à jour son "CurrentState" en suivant les transitions et en respectant l'input.
-            // Considérez que l'automate est déterministe et que même si dans les faits on aurait pu mettre plusieurs
-            // transitions possibles pour un état et un input donné, le 1er trouvé dans la liste est le chemin emprunté.
-            // Si aucune transition n'est trouvé pour un état courant et l'input donné, cela doit retourner faux;
-            // Si tous les caractères ont été pris en compte, on vérifie si l'état courant est final ou non et on retourne
-            // vrai ou faux selon.
-
-            // VOUS DEVEZ OBLIGATOIREMENT AFFICHER la suite des états actuel, input lu, et état transité pour qu'on puisse
-            // suivre le déroulement de l'analyse.
+            bool isValid = true; 
+            Reset(); //reinitialisation de l'automate
+            
+            var currentState = CurrentState; //mis a jour de l'etat courent de l'automate
+            foreach (var c in input) //transformation de l'input (string) en un tableau de chaine de caractere
+            {
+                Console.WriteLine($"etat courant : {currentState.Name}, input : {c}"); //affichage de l;etat courant
+                //recherche de la premiere transition qui correspond a l'etat courent et input
+                var transition = currentState.Transitions.FirstOrDefault(t => t.Input == c);
+                
+                //aucune transition n'est trouvée pour l'input dans l'état courant, retour à l'échec
+                if (transition == null)
+                {
+                    Console.WriteLine($"Aucune transition trouvee pour l'input '{c}' a l'etat '{currentState.Name}'");
+                    isValid = false;
+                    return isValid;
+                }
+                
+                // Effectue la transition vers le nouvel état.
+                currentState = transition.TransiteTo;
+                // Affiche l'état vers lequel l'automate est passé.
+                Console.WriteLine($"Transition a l'etat: {currentState.Name}");
+            }
+            // Après avoir traité tous les caractères de l'entrée, on affiche l'état final.
+                Console.WriteLine($"Validation complete. etat final: {currentState.Name}, IsFinal: {currentState.IsFinal}");
+                
+            // Retourne vrai si l'état final est un état final, sinon faux.
+            if (!currentState.IsFinal)
+                return false;
 
             return isValid;
         }
