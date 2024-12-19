@@ -21,10 +21,10 @@ namespace TP_PIF1006;
                               "NURUDEEN ABIOLA FASHOLA : NURA25349801\n" +
                               "FOMKOUNG TAGNE MICHAEL CEDRIC : FOMM87270100\n" +
                               "TASSEMBEDO WENDPUIRE CLOVER OCEANE : TASW92300500\n" +
-                              "AOUDOU MIDOU HALIROU : AOUH63260000" +
-                              "");
-            Console.WriteLine("------------------------------------------------------------");
-            Console.WriteLine("Veillez entrer le path du fichier a lire");
+                              "AOUDOU MIDOU HALIROU : AOUH63260000\n" +
+                              "ISSA OUMAROU EL HADJI : OUMI25129901\n");
+            Console.WriteLine("------------------------------------------------------------\n");
+            Console.WriteLine("Veillez entrer le path du fichier a lire\n");
 
             try
             { 

@@ -69,6 +69,11 @@
                     }
 
                 }
+                IsValid = InitialState != null && States.Any();
+                if (!IsValid)
+                {
+                    Console.WriteLine("Automate invalide : Pas d'etat initial ou pas d'etat definit");
+                }
                     
             }
             catch (Exception e)
