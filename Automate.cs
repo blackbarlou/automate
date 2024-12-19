@@ -22,38 +22,66 @@ namespace tp
 
         private void LoadFromFile(string filePath)
         {
-            
-            // Vous devez pouvoir charger à partir d'un fichier quelconque.  Cela peut être un fichier XML, JSON, texte, binaire, ...
-            // P.ex. avec un fichier texte, vous pouvoir balayer ligne par ligne et interprété en séparant chaque ligne en un tableau de strings
-            // dont le premier représente l'action, et la suite les arguments. L'équivalent de l'automate décrit manuellement dans la classe
-            // Program pourrait être:
-            //  state s0 1 1
-            //  state s1 0 0
-            //  state s2 0 0
-            //  state s3 1 0
-            //  transition s0 0 s1
-            //  transition s0 1 s0
-            //  transition s1 0 s1
-            //  transition s1 1 s2
-            //  transition s2 0 s1
-            //  transition s3 1 s3
-            //
-            // Dans une boucle, on prend les lignes une par une:
-            //   - Si le 1er terme est "state", on prend les arguments et on crée un état du même nom
-            //     et on l'ajoute à une liste d'état; les 2 et 3e argument représentent alors si c'est un état final, puis si c'est l'état initial
-            //   - Si c'est "transition" on cherche dans la liste d'état l'état qui a le nom en 1er argument et on ajoute la transition avec les 2 autres
-            //     arguments à sa liste
-            // 
-            // Considérez que:
-            //   - S'il y a d'autres termes, les lignes pourraient être ignorées;
-            //   - Si l'état n'est pas trouvé dans la liste (p.ex. l'état est référencé mais n'existe pas (encore)), la transition est ignorée
-            //   - Après lecture du fichier:
-            //          - si l'automate du fichier n'est pas déterministe (vous devrez penser à comment vérifier cela -> l'état et la transition
-            //            en défaut doit être indiquée à l'utilisateur), OU
-            //          - si l'automate n'a aucun état, ou aucun état initial
-            //     l'automate est considéré comme "invalide" (la propriété IsValid doit alors valoir faux)
-            //   - Lorsque des lignes (ou l'automate) sont ignorées ou à la fin l'automate rejeté, cela doit être indiqué à l'utilisateur
-            //     à la console avec la ligne/raison du "rejet".
+            try
+            {
+                var lignes = File.ReadAllLines(filePath); //recuperation du contenu du fichier dans un tableau de string
+                foreach (var ligne in lignes)
+                {
+                    var part = ligne.Split(' ');
+                    if (part.Length == 0) 
+                        continue; //ne pas s'arreter a une ligne vide
+                    switch (part[0])
+                    {
+                        case "state":
+                            if (part.Length < 4)
+                            {
+                                Console.WriteLine("definition d'etat invalide");
+                                continue;
+                            }
+
+                            var stateName = part[1];
+                            var isFinal = part[2] == "1";
+                            var isInitial = part[3] == "1";
+
+                            var state = new State(stateName, isFinal);
+                            States.Add(state);
+
+                            if (isInitial)
+                                InitialState = state;
+                            break;
+
+                        case "transition":
+                            if (part.Length < 4)
+                            {
+                                Console.WriteLine($"transition invalide: {ligne}");
+                                continue;
+                            }
+
+                            var fromState = States.FirstOrDefault(s => s.Name == part[1]);
+                            var input = part[2][0];
+                            var toState = States.FirstOrDefault(s => s.Name == part[3]);
+
+                            if (fromState == null || toState == null)
+                            {
+                                Console.WriteLine($"mauvaise definition d'etat de transition: {ligne}");
+                                continue;
+                            }
+
+                            fromState.Transitions.Add(new Transition(input, toState));
+                            break;
+
+                        default:
+                            Console.WriteLine($"commande invalide: {ligne}");
+                            break;
+                    }
+
+                }
+                    
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"erreur lors du chargement de l'automate {e.Message}");
+            }
         }
 
         public bool Validate(string input)
