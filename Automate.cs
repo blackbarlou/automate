@@ -90,7 +90,7 @@
             var currentState = CurrentState; //mis a jour de l'etat courent de l'automate
             foreach (var c in input) //transformation de l'input (string) en un tableau de chaine de caractere
             {
-                Console.WriteLine($"etat courant : {currentState.Name}, input : {c}"); //affichage de l;etat courant
+                Console.WriteLine($"etat courant : {currentState.Name}, input : {c}"); //affichage de l'etat courant
                 //recherche de la premiere transition qui correspond a l'etat courent et input
                 var transition = currentState.Transitions.FirstOrDefault(t => t.Input == c);
                 
