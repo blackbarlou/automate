@@ -121,7 +121,8 @@ namespace tp
 
         public void Reset()
         {
-            // Vous devez faire du code pour indiquer ce que signifie réinitialiser l'automate avant chaque validation.
+            CurrentState = InitialState;
+            Console.WriteLine($"l'automate reinitialiser  a l'etat initiale : {CurrentState.Name}");
         }
 
         public override string ToString()
